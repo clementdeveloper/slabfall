@@ -14,10 +14,10 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav aria-label="Page"><div class="in"><a href="#tools">Tools</a><a href="#yard">The yard</a><a href="#mods">Mods</a><a href="https://discord.gg/XMR5CZt9xj">Discord</a></div></nav>
+<nav aria-label="Page"><div class="in"><a href="#tools">Tools</a><a href="#yard">Maps</a><a href="#mods">Mods</a><a href="https://discord.gg/XMR5CZt9xj">Discord</a></div></nav>
 
 <header class="top">
-<img src="img/top.jpg" alt="Slabfall, painted on a concrete slab hanging between towers in the fog" width="2200" height="1238" fetchpriority="high">
+<picture><source media="(max-width:700px)" srcset="img/top-tall.jpg" width="1008" height="1440"><img src="img/top.jpg" alt="Slabfall, painted on a concrete slab hanging between towers in the fog" width="2240" height="1260" fetchpriority="high"></picture>
 <div class="pitch"><div class="in">
 <h1 hidden>Slabfall</h1>
 <p>A VR physics sandbox on a building site above the fog. Pick it up, weld it, cut it, throw it off the edge.</p>
@@ -42,21 +42,37 @@
 <section class="yard" id="yard"><div class="in">
 <h2>Shelf District</h2>
 <p>One building site on top of a concrete megacity, and nothing under it but fog. Climb the terraces, cross the footbridge, or ride the freight lift 39 metres up to a slab hanging from the sky.</p></div>
-<div class="reel" id="reel" tabindex="0" aria-label="Pictures of the map"></div>
-<div class="in"><button type="button" id="back" aria-label="Previous picture">&larr;</button><button type="button" id="next" aria-label="Next picture">&rarr;</button></div>
+<div class="reel" tabindex="0" aria-label="Pictures of Shelf District"></div>
+<div class="in"><button type="button" aria-label="Previous picture">&larr;</button><button type="button" aria-label="Next picture">&rarr;</button></div>
+</section>
+
+<section class="yard" id="hall"><div class="in">
+<h2>Test Hall 5</h2>
+<p>A machine shop with the power left on. Feed the belt into a 900 ton press, swing barrels around with the magnet crane, fill the tank with water, acid or slag, or clear the shooting range before the clock does.</p></div>
+<div class="reel" tabindex="0" aria-label="Pictures of the Test Hall"></div>
+<div class="in"><button type="button" aria-label="Previous picture">&larr;</button><button type="button" aria-label="Next picture">&rarr;</button></div>
 </section>
 
 <section class="gel"><div class="in split flip">
 <div><h2>You are the test dummy</h2>
 <p>You play as a clear gel body with the bones still in it. Lava chars it, acid melts it down to the skeleton and the slab saw goes straight through.</p>
-<p>Lost an arm? Pick it up and stick it back on.</p></div>
+<p>Lost an arm? It stops working until you pick it up and stick it back on. Lose both legs and you crawl. Your clipboard still answers to an x-ray hand that only you can see.</p></div>
 <img src="img/melt.jpg" alt="The gel body with one hand burnt down to glowing bone" width="1600" height="900" loading="lazy">
 </div></section>
+
+<section class="sheet" id="crew"><div class="in">
+<h2>The night shift</h2>
+<p>Left the machines running? They noticed.</p>
+<div class="trio">
+<figure><img src="img/e-grinder.jpg" alt="A floor grinder crawling on thin metal arms" width="1600" height="900" loading="lazy"><figcaption><h3>Grinder</h3>Runs along the floor, then jumps.</figcaption></figure>
+<figure><img src="img/e-mixer.jpg" alt="A concrete mixer walking on two heavy legs" width="1600" height="900" loading="lazy"><figcaption><h3>Mixer</h3>Throws what is in the drum.</figcaption></figure>
+<figure><img src="img/e-spotter.jpg" alt="A survey tripod with an orange lens, standing on its own" width="1600" height="900" loading="lazy"><figcaption><h3>Spotter</h3>Lines up its light, then fires three nails.</figcaption></figure>
+</div></div></section>
 
 <section id="mods" class="dark"><div class="in pair">
 <div><img src="img/mods.jpg" alt="The mods page on the in-game clipboard" width="1600" height="900" loading="lazy">
 <h2>Mods from day one</h2>
-<p>Props, guns, avatars and whole maps. Drop a mod in the folder and it shows up on the clipboard. The mod kit is a Unity package with the shaders, the examples and a button that packs your mod for Quest and PC.</p></div>
+<p>Props, guns, avatars and whole maps. Browse mod.io from the clipboard, download and play without taking the headset off. The mod kit is a Unity package with the shaders, the examples and a button that packs your mod for Quest and PC.</p></div>
 <div><img src="img/crew.jpg" alt="Another player standing in the yard" width="1600" height="900" loading="lazy">
 <h2>Bring a crew</h2>
 <p>Open the yard to friends on the same Wi-Fi. Every crate, weld, blast and missing arm is the same for everyone, and you hear each other talk from where you are standing.</p></div>
@@ -91,13 +107,20 @@ const tools=[
 ['Spring slab','Step on it. You go up.'],
 ['Charges','Stick them, walk away, press the button.'],
 ['Sizer','Makes things bigger or smaller, and heavier or lighter with it.'],
+['Placer','Point, pick, and it is there. Call it whenever you want.'],
+['Flyer','Hold it and it pulls you through the air.'],
 ['Slow watch','Squeeze it and the whole yard slows down. Squeeze again to go back.']];
 $('list').innerHTML=tools.map(([n,t])=>`<li><h3>${n}</h3><p>${t}</p></li>`).join('');
-const pics=[['main','The main yard, with the slag and acid tanks open'],['gap','The footbridge over the drop, storm drains running'],['lift','The freight lift, 46 metres of it'],['pillars','The pillars, if you trust your grappling hook'],['far','The far yard, still waiting for its columns'],['wall','The terraces, the long way up'],['former','A Former. It used to be a mould for columns.']];
-$('reel').innerHTML=pics.map(([f,t])=>`<figure><img src="img/yard-${f}.jpg" alt="" width="1600" height="900" loading="lazy"><figcaption>${t}</figcaption></figure>`).join('');
-const go=d=>$('reel').scrollBy({left:d*$('reel').firstElementChild.offsetWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-$('back').onclick=()=>go(-1);$('next').onclick=()=>go(1);
-$('reel').onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(e.key==='ArrowLeft'?-1:1)}};
+const pics=[
+[['yard-main','The main yard, with the slag and acid tanks open'],['yard-gap','The footbridge over the drop, storm drains running'],['yard-lift','The freight lift, 46 metres of it'],['yard-top','Top of the lift. Mind the edge.'],['yard-far','The far corner and the city behind it'],['yard-wall','The terraces, the long way up']],
+[['hall-main','The hall from the shooting range'],['hall-press','900 tons, one crate, one barrel'],['hall-slag','The tank, full of slag'],['hall-crane','The magnet does not check what it picks up'],['hall-range','Thirty seconds on the clock'],['hall-belt','The belt ends at the press']]];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+document.querySelectorAll('.reel').forEach((reel,i)=>{
+reel.innerHTML=pics[i].map(([f,t])=>`<figure><img src="img/${f}.jpg" alt="" width="1600" height="900" loading="lazy"><figcaption>${t}</figcaption></figure>`).join('');
+const go=d=>reel.scrollBy({left:d*reel.firstElementChild.offsetWidth,behavior:calm}),[back,next]=reel.nextElementSibling.children;
+back.onclick=()=>go(-1);next.onclick=()=>go(1);
+reel.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(e.key==='ArrowLeft'?-1:1)}};
+});
 const lift=$('lift'),[deck,weight,tag]=lift.querySelectorAll('b,s,u');
 const ride=()=>{const far=document.documentElement.scrollHeight-innerHeight,p=far>0?Math.min(1,scrollY/far):0,run=lift.clientHeight;
 deck.style.top=tag.style.top=p*(run-22)+'px';weight.style.bottom=p*(run-34)+'px';tag.textContent=(39.6*(1-p)).toFixed(1)+' m';

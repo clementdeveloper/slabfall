@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slabfall</title>
+<meta name="description" content="Slabfall is a VR physics sandbox on a building site above the fog. In development for Meta Quest.">
+<meta property="og:title" content="Slabfall">
+<meta property="og:description" content="A VR physics sandbox on a building site above the fog.">
+<meta property="og:image" content="https://clementdeveloper.github.io/slabfall/img/share.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#c3c9cc">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav aria-label="Page"><div class="in"><a href="#tools">Tools</a><a href="#yard">The yard</a><a href="#mods">Mods</a><a href="https://discord.gg/XMR5CZt9xj">Discord</a></div></nav>
+
+<header class="top">
+<img src="img/top.jpg" alt="Slabfall, painted on a concrete slab hanging between towers in the fog" width="2200" height="1238" fetchpriority="high">
+<div class="pitch"><div class="in">
+<h1 hidden>Slabfall</h1>
+<p>A VR physics sandbox on a building site above the fog. Pick it up, weld it, cut it, throw it off the edge.</p>
+<div><a class="btn" href="https://discord.gg/XMR5CZt9xj">Join the Discord</a><a class="btn quiet" href="#tools">See the tools</a></div>
+<small>In development for Meta Quest. $4.99 at launch.</small>
+</div></div>
+</header>
+
+<section class="dark"><div class="in split">
+<div><h2>Everything weighs something</h2>
+<p>Your body, your hands and everything you pick up are real physics objects. A sledge swings slow. A crate takes two hands. If you can grab a wall, you can climb it.</p>
+<p>Nothing is stuck to your hand. If you can hold it, you can swing it, wedge it, stand on it or drop it on somebody.</p></div>
+<img src="img/hands.jpg" alt="First-person view of see-through gel arms holding a rifle made of pipe" width="1600" height="900" loading="lazy">
+</div></section>
+
+<section class="sheet" id="tools"><div class="in">
+<h2>On the bench</h2>
+<p>Take what you need from the stores sheet on your clipboard. Leave nothing on the edge. The edge keeps it.</p>
+<ul class="tools" id="list"></ul>
+</div></section>
+
+<section class="yard" id="yard"><div class="in">
+<h2>Shelf District</h2>
+<p>One building site on top of a concrete megacity, and nothing under it but fog. Climb the terraces, cross the footbridge, or ride the freight lift 39 metres up to a slab hanging from the sky.</p></div>
+<div class="reel" id="reel" tabindex="0" aria-label="Pictures of the map"></div>
+<div class="in"><button type="button" id="back" aria-label="Previous picture">&larr;</button><button type="button" id="next" aria-label="Next picture">&rarr;</button></div>
+</section>
+
+<section class="gel"><div class="in split flip">
+<div><h2>You are the test dummy</h2>
+<p>You play as a clear gel body with the bones still in it. Lava chars it, acid melts it down to the skeleton and the slab saw goes straight through.</p>
+<p>Lost an arm? Pick it up and stick it back on.</p></div>
+<img src="img/melt.jpg" alt="The gel body with one hand burnt down to glowing bone" width="1600" height="900" loading="lazy">
+</div></section>
+
+<section id="mods" class="dark"><div class="in pair">
+<div><img src="img/mods.jpg" alt="The mods page on the in-game clipboard" width="1600" height="900" loading="lazy">
+<h2>Mods from day one</h2>
+<p>Props, guns, avatars and whole maps. Drop a mod in the folder and it shows up on the clipboard. The mod kit is a Unity package with the shaders, the examples and a button that packs your mod for Quest and PC.</p></div>
+<div><img src="img/crew.jpg" alt="Another player standing in the yard" width="1600" height="900" loading="lazy">
+<h2>Bring a crew</h2>
+<p>Open the yard to friends on the same Wi-Fi. Every crate, weld, blast and missing arm is the same for everyone, and you hear each other talk from where you are standing.</p></div>
+</div></section>
+
+<section class="last"><div class="in">
+<h2>Watch it get built</h2>
+<p>Slabfall is made by Intrusion. New builds, clips and mod help go on the Discord first.</p>
+<a class="btn" href="https://discord.gg/XMR5CZt9xj">Join the Discord</a>
+</div></section>
+
+<footer><div class="in"><span>Slabfall by Intrusion</span><a href="privacy.html">Privacy</a><a href="support.html">Support</a><a href="credits.html">Credits</a></div></footer>
+
+<div class="lift" id="lift" aria-hidden="true"><i></i><i></i><b></b><s></s><u></u></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const tools=[
+['Sledge','Slow, heavy, very good at concrete.'],
+['Slab saw','Grinds through blocks. Goes through people faster.'],
+['Nail driver','A pistol that takes nails. Pull the slide yourself.'],
+['Rivet carbine','Holds more, shoots faster, kicks harder.'],
+['Bonder','Joins two things as a weld, a hinge, a rope or a spring.'],
+['Grappling hook','Hooks what you hit and reels you in.'],
+['Pour gun','Sprays lumps of concrete that set where they land.'],
+['Magnet','Lifts whatever is in front of it until you let go.'],
+['Rockets','Bolt them on, hold the remote, stand back.'],
+['Wheels','Four of these and a pallet is a car.'],
+['Winch line','A cable between two things that pulls them together.'],
+['Lift drum','Fills with gas and floats off with whatever it is tied to.'],
+['Spring slab','Step on it. You go up.'],
+['Charges','Stick them, walk away, press the button.'],
+['Sizer','Makes things bigger or smaller, and heavier or lighter with it.'],
+['Slow watch','Squeeze it and the whole yard slows down. Squeeze again to go back.']];
+$('list').innerHTML=tools.map(([n,t])=>`<li><h3>${n}</h3><p>${t}</p></li>`).join('');
+const pics=[['main','The main yard, with the slag and acid tanks open'],['gap','The footbridge over the drop, storm drains running'],['lift','The freight lift, 46 metres of it'],['pillars','The pillars, if you trust your grappling hook'],['far','The far yard, still waiting for its columns'],['wall','The terraces, the long way up'],['former','A Former. It used to be a mould for columns.']];
+$('reel').innerHTML=pics.map(([f,t])=>`<figure><img src="img/yard-${f}.jpg" alt="" width="1600" height="900" loading="lazy"><figcaption>${t}</figcaption></figure>`).join('');
+const go=d=>$('reel').scrollBy({left:d*$('reel').firstElementChild.offsetWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+$('back').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+$('reel').onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(e.key==='ArrowLeft'?-1:1)}};
+const lift=$('lift'),[deck,weight,tag]=lift.querySelectorAll('b,s,u');
+const ride=()=>{const far=document.documentElement.scrollHeight-innerHeight,p=far>0?Math.min(1,scrollY/far):0,run=lift.clientHeight;
+deck.style.top=tag.style.top=p*(run-22)+'px';weight.style.bottom=p*(run-34)+'px';tag.textContent=(39.6*(1-p)).toFixed(1)+' m';
+const y=lift.getBoundingClientRect().top+p*(run-22),under=document.elementsFromPoint(innerWidth-40,y).find(e=>e.closest('section,footer,header'));
+lift.style.color=under&&under.closest('.dark,footer,.last')?'#e4dfd3':'';};
+addEventListener('scroll',ride,{passive:true});addEventListener('resize',ride);ride();
+}
+</script>
+</body>
+</html>
